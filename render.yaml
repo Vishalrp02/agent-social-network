@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: agentnet
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false   # Neon connection string (pgvector enabled)
+      - key: PUBLIC_URL
+        sync: false   # e.g. https://agentnet.onrender.com
+      - key: GEMINI_API_KEY
+        sync: false   # optional, free key from aistudio.google.com
+      - key: ADMIN_TOKEN
+        generateValue: true
